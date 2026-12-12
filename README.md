@@ -1,4 +1,4 @@
-﻿# SimCheck
+# SimCheck
 
 Proponents:
 Luis Armann G. Barba
@@ -11,7 +11,19 @@ SimCheck is a web-based tool for checking and evaluating similarity between Pyth
 
 ## Setup
 
-(fill later)
+Requires Python 3.12 and Git. Run from the repository root in PowerShell:
+
+```powershell
+git clone https://github.com/<owner>/simcheck.git
+cd simcheck
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements-dev.txt
+pip install -e .
+```
+
+If activation is blocked, run `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned` once.
 
 ## Run
 
@@ -19,7 +31,11 @@ SimCheck is a web-based tool for checking and evaluating similarity between Pyth
 
 ## Test
 
-(fill later)
+```powershell
+.\scripts\check.ps1
+```
+
+The last line must be `CHECK PASSED`. This runs `ruff check`, `ruff format --check` and `pytest`.
 
 ## Contributing
 
