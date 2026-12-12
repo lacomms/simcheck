@@ -1,0 +1,16 @@
+﻿.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+data/*
+!data/MANIFEST.md
+results/*
+!results/.gitkeep
+instance/
+uploads/
+*.sqlite3
+.env
