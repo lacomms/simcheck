@@ -1,6 +1,6 @@
 """Shared types. Every module passes data in exactly these shapes."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 
 from simcheck import config
@@ -42,3 +42,21 @@ class Settings:
                 raise ValueError(f"{name} must be between 0 and 1")
         if self.tau is not None and self.floor is not None and self.floor > self.tau:
             raise ValueError("floor must not be above tau")
+
+
+@dataclass
+class FileRecord:
+    """Everything the pipeline knows about one uploaded file (filled step by step)."""
+
+    file_id: str
+    name: str
+    status: Status = Status.OK
+    message: str = ""
+    tokens: TokenList = field(default_factory=list)  # normalized tokens T'
+    lines: list[int] = field(default_factory=list)  # 1-based source line of each token
+    hashes: HashList = field(default_factory=list)  # H, one hash per n-gram
+    fingerprints: Fingerprints = field(default_factory=list)  # winnowed (hash, position)
+
+    @property
+    def n_tokens(self) -> int:
+        return len(self.tokens)

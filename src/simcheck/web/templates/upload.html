@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Analysis</title>
+  <link rel="stylesheet" href="../static/app.css">
+</head>
+<body>
+  <header class="topbar"><h1>Python Code Similarity Detector</h1></header>
+  <main class="page">
+    <ol class="steps" aria-label="Progress">
+      <li class="current">Upload</li><li>Process</li><li>Report</li><li>Pair Review</li>
+    </ol>
+    <h2>New Analysis</h2>
+    <p class="lead">Upload a folder of Python file submissions and compare them for similarity.</p>
+
+    <form class="layout" id="analysis-form" action="#" method="post" enctype="multipart/form-data">
+      <section class="card" aria-labelledby="sub-title">
+        <h3 id="sub-title">Submissions</h3>
+        <label class="dropzone" id="dropzone">
+          <strong>Drop a folder of .py files here</strong>
+          <span>Only .py files are read. Other file types are skipped.</span>
+          <span class="button">Browse files</span>
+          <input type="file" id="files" name="files" webkitdirectory multiple hidden>
+        </label>
+        <table id="file-table">
+          <thead><tr><th>File</th><th>Size</th><th>Anonymous ID</th><th>Status</th></tr></thead>
+          <tbody><tr class="empty"><td colspan="4">No files chosen yet.</td></tr></tbody>
+        </table>
+        <p class="note">Student names and IDs in file names are replaced with anonymous IDs before anything is processed.</p>
+      </section>
+
+      <aside>
+        <section class="card" aria-labelledby="set-title">
+          <h3 id="set-title">Detection Settings</h3>
+          <p class="note">Defaults come from calibration. Change them only if you need to.</p>
+          <label for="n">N-gram size (tokens)</label>
+          <input type="number" id="n" name="n" min="1" value="5">
+          <label for="w">Winnowing window size</label>
+          <input type="number" id="w" name="w" min="1" value="4">
+          <label for="tau">Flag threshold <output id="tau-out">0.50</output></label>
+          <input type="range" id="tau" name="tau" min="0" max="1" step="0.01" value="0.50">
+          <label for="floor">Borderline floor <output id="floor-out">0.40</output></label>
+          <input type="range" id="floor" name="floor" min="0" max="1" step="0.01" value="0.40">
+          <p class="note">Pairs between this and the threshold are marked borderline, for manual inspection.</p>
+        </section>
+        <div class="actions">
+          <button type="submit" class="primary">Run analysis</button>
+          <button type="reset" id="cancel">Cancel</button>
+        </div>
+      </aside>
+    </form>
+  </main>
+  <script src="../static/upload.js"></script>
+</body>
+</html>
